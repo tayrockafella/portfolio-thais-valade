@@ -28,8 +28,7 @@ function roleContent(role) {
 put("projects", cv.projects.map(p => '<article class="card"><p class="date">' + escapeText(p.period) + '</p><h3>' + escapeText(p.title) + '</h3>' + list(p.details) + '<p class="environment"><strong>Environnement</strong> · ' + escapeText(p.environment) + '</p></article>').join(""));
 put("education", cv.education.map(e => '<article class="education-row"><div><h3>' + escapeText(e.title) + '</h3><p>' + escapeText(e.school) + '</p></div><span class="date">' + escapeText(e.period) + '</span></article>').join(""));
 put("certifications", cv.certifications.map(c => '<article class="card"><h3>' + escapeText(c.title) + '</h3>' + list(c.items) + '</article>').join(""));
-put("skills", cv.skills.map(s => '<article class="card"><h3>' + escapeText(s.title) + '</h3>' + list(s.items) + '</article>').join(""));
-put("technical", cv.technical.map(s => '<article class="card"><h3>' + escapeText(s.title) + '</h3>' + tags(s.items) + '</article>').join(""));
+put("skills", cv.skills.map(s => '<article><h3>' + escapeText(s.title) + '</h3>' + list(s.items) + '</article>').join(""));
 const contact = select("contact-links");
 function contactItem(label, value, href) {
   const el = document.createElement(href ? "a" : "span");
