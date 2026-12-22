@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio de Thaïs Valade, cheffe de projet IT et innovation.">
+  <meta name="theme-color" content="#f8f4ee">
+  <title>Thaïs Valade — IT & Innovation</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="content.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#accueil" aria-label="Thaïs Valade, accueil">TV<span>.</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
+      <nav id="navigation" aria-label="Navigation principale">
+        <a href="#accueil">Accueil</a><a href="#apropos">À propos</a><a href="#experience">Expériences</a><a href="#formation">Formation</a><a href="#competences">Compétences</a><a href="#contact">Contact</a>
+      </nav>
+      <a class="header-cv" href="CV-Thais-Valade.pdf" download>Télécharger le CV <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+  <main id="main">
+    <section id="accueil" class="hero">
+      <div class="hero-inner wrap">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="line"></span> Portfolio professionnel</p>
+          <h1 id="person-name">Thaïs Valade</h1>
+          <p class="role" id="person-role"></p>
+          <p class="hero-intro" id="person-intro"></p>
+          <div class="actions"><a class="primary" href="CV-Thais-Valade.pdf" download>Télécharger mon CV <span aria-hidden="true">↓</span></a><a class="text-link" href="#experience">Découvrir mon parcours <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <div class="portrait" id="portrait" aria-label="Monogramme Thaïs Valade">
+          <div class="portrait-arch"><span class="portrait-initials">TV</span></div>
+          <span class="portrait-caption">Toulouse · France</span>
+        </div>
+      </div>
+      <div class="hero-bottom wrap"><span>IT & Innovation</span><span>Data · Intelligence artificielle</span></div>
+    </section>
+    <section id="apropos" class="section wrap">
+      <div class="section-heading"><span class="index">01 /</span><h2>À propos</h2></div>
+      <div class="about-grid"><div id="about-copy"></div><aside class="note"><span class="eyebrow">Mon objectif</span><p id="objective"></p></aside></div>
+    </section>
+    <section id="experience" class="section tinted">
+      <div class="wrap"><div class="section-heading"><span class="index">02 /</span><h2>Expériences professionnelles</h2></div>
+      <div id="timeline" class="timeline"></div></div>
+    </section>
+    <section id="projets" class="section wrap">
+      <div class="section-heading"><span class="index">03 /</span><h2>Projets & réalisations</h2></div>
+      <div id="projects" class="cards"></div>
+    </section>
+    <section id="formation" class="section tinted">
+      <div class="wrap"><div class="section-heading"><span class="index">04 /</span><h2>Formation</h2></div>
+      <div id="education" class="education"></div>
+      <h3 class="subheading">Certifications</h3><div id="certifications" class="cards"></div></div>
+    </section>
+    <section id="competences" class="section wrap">
+      <div class="section-heading"><span class="index">05 /</span><h2>Compétences</h2></div>
+      <div id="skills" class="cards"></div><p id="languages" class="languages"></p>
+    </section>
+    <section id="contact" class="section contact">
+      <div class="wrap"><div class="section-heading"><span class="index">06 /</span><h2>Restons en contact</h2></div>
+      <div id="contact-links" class="contact-links"></div>
+      <button class="text-link print" type="button">Imprimer le CV</button></div>
+    </section>
+    <article id="print-cv" aria-label="CV imprimable"></article>
+  </main>
+  <footer class="wrap">Thaïs Valade <span>·</span> Portfolio professionnel</footer>
+</body>
+</html>
