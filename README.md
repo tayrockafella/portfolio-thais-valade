@@ -1,5 +1,5 @@
-# Portfolio Thaïs Valade
+# Portfolio de Thaïs Valade
 
-Site statique en français. Voir LISEZ-MOI.md pour la personnalisation.
+Portfolio professionnel IT & Innovation, en français.
 
-Les données du CV et le PDF restent à ajouter après autorisation de publication.
+Ouvrir `index.html` pour consulter le site. Les instructions de personnalisation sont dans `LISEZ-MOI.md`.
