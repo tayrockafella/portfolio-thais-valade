@@ -40,22 +40,30 @@ function wrap(s, max) {
   return rows;
 }
 function para(s, options = {}) {
-  const {size = 10, font = "F1", indent = 0, color = "0.23 0.21 0.19", gap = 4} = options;
+  const {size = 10, font = "F1", indent = 0, color = "0.23 0.21 0.19", gap = 3} = options;
   const rows = wrap(s, Math.floor((499 - indent) / (size * .51)));
-  for (const row of rows) { ensure(size * 1.4); line(row, 48 + indent, y, size, font, color); y -= size * 1.4; }
+  if (rows.length <= 8) ensure(rows.length * size * 1.32 + gap);
+  for (const row of rows) { ensure(size * 1.32); line(row, 48 + indent, y, size, font, color); y -= size * 1.32; }
   y -= gap;
 }
 function heading(s) {
-  ensure(55); y -= 8; line(s, 48, y, 17, "F2", "0.46 0.35 0.26"); y -= 9; rule(y); y -= 19;
+  ensure(85); y -= 8; line(s, 48, y, 17, "F2", "0.46 0.35 0.26"); y -= 9; rule(y); y -= 19;
 }
 function sub(s) { ensure(34); para(s, {size: 11, font: "F3", gap: 1}); }
 newPage();
 line(cv.name, 48, y - 10, 32, "F2"); y -= 42;
 para(cv.title, {size: 15, font: "F2", color: "0.46 0.35 0.26"});
+para(cv.intro, {size: 11, color: "0.46 0.35 0.26"});
 para([cv.location, cv.email, cv.linkedin].filter(Boolean).join(" · "), {size: 10});
 rule(y); y -= 18;
 heading("Profil");
 cv.about.forEach(p => para(p));
+heading("Compétences clés");
+for (const s of cv.skills) {
+  sub(s.title);
+  s.items.forEach(i => para("• " + i, {indent: 8, gap: 1}));
+  y -= 5;
+}
 heading("Expériences professionnelles");
 for (const job of cv.experience) {
   sub(job.company + " · " + job.period);
@@ -63,18 +71,28 @@ for (const job of cv.experience) {
     ensure(45);
     sub(role.title);
     para(role.period, {size: 9, color: "0.46 0.35 0.26", gap: 2});
-    role.duties.forEach(d => para("• " + d, {indent: 8, gap: 1}));
+    if (role.groups) {
+      for (const group of role.groups) {
+        if (group.title) { ensure(32); para(group.title, {font: "F3", size: 10, gap: 2}); }
+        group.duties.forEach(d => para("• " + d, {indent: 8, gap: 1}));
+      }
+    } else role.duties.forEach(d => para("• " + d, {indent: 8, gap: 1}));
     y -= 5;
   }
 }
-heading("Projets & réalisations");
-for (const p of cv.projects) { sub(p.title + " · " + p.period); para(p.description); }
+heading("Réalisations techniques & projets R&D");
+for (const p of cv.projects) {
+  sub(p.period + " – " + p.title);
+  p.details.forEach(d => para("• " + d, {indent: 8, gap: 1}));
+  para("Environnement · " + p.environment, {size: 9, color: "0.46 0.35 0.26"});
+}
 heading("Formation");
 for (const e of cv.education) para(e.title + " · " + e.school + " · " + e.period);
 heading("Certifications");
 for (const c of cv.certifications) { sub(c.title); c.items.forEach(i => para("• " + i, {indent: 8, gap: 1})); y -= 5; }
-heading("Compétences");
-for (const s of cv.skills) para(s.title + " · " + s.items.join(", "));
+heading("Environnement technique");
+for (const s of cv.technical) para(s.title + " · " + s.items.join(", "));
+heading("Langues");
 para(cv.languages);
 if (commands.length) pages.push(commands);
 const objects = [];

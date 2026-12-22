@@ -74,6 +74,8 @@ h1 { font-size: clamp(58px, 7.5vw, 104px); line-height: 1.03; letter-spacing: -.
 .job-heading { border-bottom: 1px solid var(--border); margin-bottom: 22px; }
 h3 { font-size: 25px; line-height: 1.25; margin-bottom: 10px; }
 h4 { font-size: 17px; line-height: 1.4; margin-bottom: 7px; font-weight: 600; }
+h5 { font-size: 15px; line-height: 1.4; margin: 15px 0 5px; font-weight: 600; }
+.environment { margin: 15px 0 0; font-size: 14px; }
 .role-entry { margin: 0 0 22px; }
 .role-entry .date { margin-bottom: 4px; font-size: 10px; }
 ul { padding-left: 19px; margin: 0; color: var(--muted); }
