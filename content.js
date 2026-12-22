@@ -3,7 +3,7 @@ const cv = {
   name: "Thaïs Valade",
   title: "Cheffe de projet IT & Innovation",
   location: "Toulouse, France",
-  email: "",
+  email: "thais.valade@gmail.com",
   linkedin: "https://www.linkedin.com/in/thais-valade/",
   photo: "", // Chemin relatif facultatif, par exemple "portrait.jpg"
   intro: "À la croisée de l’ingénierie des solutions, de la Data et de l’intelligence artificielle, je coordonne des projets technologiques à forte valeur ajoutée.",
